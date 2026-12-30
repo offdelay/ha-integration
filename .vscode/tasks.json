@@ -39,6 +39,28 @@
       "problemMatcher": []
     },
     {
+      "label": "Run Changed Tests",
+      "type": "shell",
+      "command": "./script/test --picked",
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Update Test Snapshots",
+      "type": "shell",
+      "command": "./script/test --snapshot-update",
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "Lint (Ruff Format + Check)",
       "type": "shell",
       "command": "./script/lint",
@@ -161,6 +183,79 @@
         "panel": "new"
       },
       "problemMatcher": []
+    },
+    {
+      "label": "Run Home Assistant (Environment)",
+      "type": "shell",
+      "command": "./script/develop",
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Switch Home Assistant Environment",
+      "type": "shell",
+      "command": "./script/ha-env use ${input:haEnvironmentSlot}",
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Add Home Assistant Environment",
+      "type": "shell",
+      "command": "./script/ha-env add ${input:haEnvironmentSlotToAdd}",
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Refresh Home Assistant Environments",
+      "type": "shell",
+      "command": "./script/ha-env refresh",
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Pin Home Assistant Version (Custom Environment)",
+      "type": "shell",
+      "command": "./script/ha-env add custom ${input:haEnvironmentVersion}",
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "haEnvironmentSlot",
+      "type": "promptString",
+      "description": "Environment slot: minimum, latest, beta, or custom"
+    },
+    {
+      "id": "haEnvironmentSlotToAdd",
+      "type": "promptString",
+      "description": "Environment slot to add: latest, beta, or custom"
+    },
+    {
+      "id": "haEnvironmentVersion",
+      "type": "promptString",
+      "description": "Home Assistant version, for example 2026.12.4"
     }
   ]
 }

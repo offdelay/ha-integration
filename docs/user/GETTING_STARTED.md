@@ -5,23 +5,15 @@ This guide will help you install and set up the Offdelay custom integration for 
 ## Prerequisites
 
 - Home Assistant 2025.7.0 or newer
-- HACS (Home Assistant Community Store) installed
 - Network connectivity to [external service/device]
 
 ## Installation
 
-### Via HACS (Recommended)
+### Via the Marketplace
 
-1. Open HACS in your Home Assistant instance
-2. Go to "Integrations"
-3. Click the three dots in the top right corner
-4. Select "Custom repositories"
-5. Add this repository URL: `https://github.com/offdelay/ha-integration`
-6. Set category to "Integration"
-7. Click "Add"
-8. Find "Offdelay" in the integration list
-9. Click "Download"
-10. Restart Home Assistant
+1. Open the [Offdelay Marketplace page](https://my.home-assistant.io/redirect/marketplace_repository/?owner=offdelay&repository=ha-integration)
+2. Add the integration
+3. Restart Home Assistant if prompted
 
 ### Manual Installation
 

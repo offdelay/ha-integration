@@ -1,10 +1,29 @@
+<!-- ha-marketplace:exclude-start -->
+<!-- prettier-ignore -->
+<!-- blueprint-origin:start -->
+<!-- Optional: move or delete this block. If you keep the seals, leave them unchanged. -->
+<a href="https://github.com/jpawlowski/ha-integration-blueprint/blob/main/docs/blueprint/BUILT_ON.md#cared-for">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jpawlowski/ha-integration-blueprint/main/docs/blueprint/assets/cared-for-dark.svg">
+    <img src="https://raw.githubusercontent.com/jpawlowski/ha-integration-blueprint/main/docs/blueprint/assets/cared-for-light.svg" alt="Cared for by a person" width="120" height="120" align="right">
+  </picture>
+</a>
+<a href="https://github.com/jpawlowski/ha-integration-blueprint/blob/main/docs/blueprint/BUILT_ON.md#built-to-last">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jpawlowski/ha-integration-blueprint/main/docs/blueprint/assets/built-to-last-dark.svg">
+    <img src="https://raw.githubusercontent.com/jpawlowski/ha-integration-blueprint/main/docs/blueprint/assets/built-to-last-light.svg" alt="Built to last, HA Blueprint" width="120" height="120" align="right">
+  </picture>
+</a>
+
+AI tools help build this. Deciding what goes in and keeping it working still takes a person's time.
+<!-- blueprint-origin:end -->
+
 # Offdelay
 
 [![GitHub Release][releases-shield]][releases]
 [![GitHub Activity][commits-shield]][commits]
 [![License][license-shield]](LICENSE)
 
-[![hacs][hacsbadge]][hacs]
 ![Project Maintenance][maintenance-shield]
 
 <!--
@@ -17,6 +36,7 @@ Uncomment and customize these badges if you want to use them:
 **✨ Develop in the cloud:** Want to contribute or customize this integration? Open it directly in GitHub Codespaces - no local setup required!
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/offdelay/ha-integration?quickstart=1)
+<!-- ha-marketplace:exclude-end -->
 
 ## ✨ Features
 
@@ -28,7 +48,7 @@ Uncomment and customize these badges if you want to use them:
 - **Diagnostic Info**: View filter life, runtime hours, and device statistics
 - **Reconfigurable**: Change credentials anytime without removing the integration
 - **Options Flow**: Adjust settings like update interval after setup
-- **Custom Services**: Advanced control with built-in service calls
+- **Custom Actions**: Advanced control with built-in action calls
 
 **This integration will set up the following platforms.**
 
@@ -47,15 +67,15 @@ Uncomment and customize these badges if you want to use them:
 > Press the **Reset Filter Timer** button to see **Filter Life Remaining** update to 100%.
 > Changing the **Air Purifier** fan speed syncs the **Fan Speed** select, and vice versa.
 
+<!-- ha-marketplace:exclude-start -->
+
 ## 🚀 Quick Start
 
 ### Step 1: Install the Integration
 
-**Prerequisites:** This integration requires [HACS](https://hacs.xyz/) (Home Assistant Community Store) to be installed.
+Click the button below to open Offdelay in the Home Assistant Marketplace:
 
-Click the button below to open the integration directly in HACS:
-
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jpawlowski&repository=ha-integration&category=integration)
+[![Open your Home Assistant instance and show the integration.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=offdelay&repository=ha-integration)
 
 Then:
 
@@ -68,13 +88,15 @@ Then:
 <details>
 <summary><strong>Manual Installation (Advanced)</strong></summary>
 
-If you prefer not to use HACS:
+If you prefer to install manually:
 
 1. Download the `custom_components/offdelay/` folder from this repository
 2. Copy it to your Home Assistant's `custom_components/` directory
 3. Restart Home Assistant
 
 </details>
+
+Installations made earlier through HACS carry over to the Home Assistant Marketplace automatically.
 
 ### Step 2: Add and Configure the Integration
 
@@ -126,6 +148,8 @@ The integration creates several entities for your air purifier:
 - **Fan**: Air purifier fan control
 
 Find all entities in **Settings** → **Devices & Services** → **Offdelay** → click on the device.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Available Entities
 
@@ -181,33 +205,23 @@ Find all entities in **Settings** → **Devices & Services** → **Offdelay** �
   - Syncs bidirectionally with the Fan Speed select entity
   - Turn on/off functionality
 
-## Custom Services
+## Custom Actions
 
-The integration provides services for advanced automation:
+The integration provides an action for advanced automation:
 
-### `offdelay.example_action`
+### `offdelay.refresh_data`
 
-Perform a custom action (customize this for your needs).
+Fetch the current device state immediately instead of waiting for the next update.
 
 **Example:**
 
 ```yaml
-service: offdelay.example_action
+action: offdelay.refresh_data
 data:
-  # Add your parameters here
+  config_entry_id: 01JG3T2Q6Z9K4V8P0N5R7X2M1A
 ```
 
-### `offdelay.reload_data`
-
-Manually refresh data from the API without waiting for the update interval.
-
-**Example:**
-
-```yaml
-service: offdelay.reload_data
-```
-
-Use these services in automations or scripts for more control.
+Use this action in automations or scripts for more control.
 
 ## Configuration Options
 
@@ -293,6 +307,8 @@ If your device is not responding:
 2. Check your network connection
 3. Verify the device is powered on
 4. Check the integration diagnostics (Settings → Devices & Services → Offdelay → 3 dots → Download diagnostics)
+
+<!-- ha-marketplace:exclude-start -->
 
 ## 🤝 Contributing
 
@@ -380,6 +396,8 @@ You'll need these installed locally:
 
 ---
 
+<!-- ha-marketplace:exclude-end -->
+
 ## 🤖 AI-Assisted Development
 
 > [!NOTE]
@@ -406,16 +424,17 @@ You'll need these installed locally:
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
+<!-- ha-marketplace:exclude-start -->
+
 ---
 
 **Made with ❤️ by [@offdelay][user_profile]**
+<!-- ha-marketplace:exclude-end -->
 
 ---
 
 [commits-shield]: https://img.shields.io/github/commit-activity/y/offdelay/ha-integration.svg?style=for-the-badge
 [commits]: https://github.com/offdelay/ha-integration/commits/main
-[hacs]: https://github.com/hacs/integration
-[hacsbadge]: https://img.shields.io/badge/HACS-Default-orange.svg?style=for-the-badge
 [license-shield]: https://img.shields.io/github/license/offdelay/ha-integration.svg?style=for-the-badge
 [maintenance-shield]: https://img.shields.io/badge/maintainer-%40offdelay-blue.svg?style=for-the-badge
 [releases-shield]: https://img.shields.io/github/release/offdelay/ha-integration.svg?style=for-the-badge

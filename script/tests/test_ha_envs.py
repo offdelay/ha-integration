@@ -787,7 +787,7 @@ def test_the_link_back_from_the_dev_container_is_repointed_without_a_rebuild(wor
     """Switching back moves nothing: the host's root was never touched, only the link pointed at the volume."""
     assert _bash(workdir, "ha_envs_link_host_root; ha_envs_refresh minimum; ha_envs_use minimum").returncode == 0
     _root(workdir).unlink()
-    _root(workdir).symlink_to("/home/vscode/ha-venv")
+    _root(workdir).symlink_to("/nonexistent/ha-venv")
 
     result = _bash(workdir, "resolve_venv_path")
 
@@ -801,7 +801,7 @@ def test_script_ha_env_finds_the_host_root_first_thing_back_from_the_dev_contain
     """script/ha-env never resolves the venv itself; it goes straight to the slots behind the preferred path."""
     assert _bash(workdir, "ha_envs_link_host_root; ha_envs_refresh minimum").returncode == 0
     _root(workdir).unlink()
-    _root(workdir).symlink_to("/home/vscode/ha-venv")
+    _root(workdir).symlink_to("/nonexistent/ha-venv")
 
     result = _bash(workdir, "ha_envs_version_of minimum")
 
