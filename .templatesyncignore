@@ -106,6 +106,7 @@ script/hooks/
 # Release Please configuration is project-specific
 release-please-config.json
 .release-please-manifest.json
+.github/release-notes/
 
 # ── Local Home Assistant development config ──────────────────
 # Your local HA instance config (credentials, test devices, etc.)
